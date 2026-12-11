@@ -1,0 +1,5 @@
+package com.inventory.api.domain.port;
+
+public interface PasswordHasherPort {
+    String hash(String rawPassword);
+}

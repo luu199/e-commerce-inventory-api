@@ -1,0 +1,21 @@
+package com.inventory.api.infrastructure.adapter.security;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import com.inventory.api.domain.port.PasswordHasherPort;
+
+@Component
+public class BCryptPasswordHasherAdapter implements PasswordHasherPort{
+
+    private final PasswordEncoder passwordEncoder;
+
+    public BCryptPasswordHasherAdapter(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public String hash(String rawPassword) {
+        return passwordEncoder.encode(rawPassword);
+    }
+}
